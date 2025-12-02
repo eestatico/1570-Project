@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grow A Garden — Welcome</title>
+
+  <style>
+    /* Condensed Styles */
+    :root { --green-main: #2e8a46; --accent: #f5c979; --muted: #b4c4b6; --card-bg: rgba(12, 28, 18, 0.92); --border-soft: rgba(189, 225, 194, 0.3); }
+    body { margin: 0; padding: 0; font-family: system-ui, sans-serif; background: #050c07; color: #f7faf5; opacity: 0; transition: opacity 450ms ease; }
+    body.loaded { opacity: 1; }
+    .hero { position: relative; min-height: 100vh; overflow: hidden; }
+    .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) saturate(1.1); }
+    
+    /* MODIFIED: Add a deep dark overlay on top of the video for contrast */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 15, 10, 0.55); /* Darker overlay */
+    }
+
+    /* MODIFIED: Centering the content vertically */
+    .hero-layer { 
+      position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 1.5rem; min-height: 100vh; 
+      display: flex; flex-direction: column; 
+      justify-content: space-between; /* Pushes content/main to vertical center */
+    }
+
+    .hero-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .hero-brand h1 { margin: 0; font-size: 1.1rem; }
+    .hero-nav-right button { padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border-soft); background: rgba(6, 22, 13, 0.9); color: #f6faf6; font-size: 0.83rem; cursor: pointer; }
+    .nav-btn.primary-nav { background: var(--green-main); border-color: transparent; }
+    
+    /* MODIFIED: Centering the main content block */
+    .hero-main { 
+      display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 1.8rem; 
+      align-items: center; /* Vertically centers copy and auth wrapper */
+      flex: 1; /* Takes up remaining vertical space */
+    }
+    
+    .hero-title { font-size: clamp(2.4rem, 4.4vw, 3.4rem); line-height: 1.05; margin: 0 0 0.9rem; font-weight: 730; }
+    .hero-title span { color: var(--accent); }
+    .hero-sub { font-size: 0.98rem; color: #dde8de; margin: 0 0 1.4rem; }
+    .hero-cta-primary { padding: 0.7rem 1.4rem; border-radius: 999px; border: none; font-size: 0.95rem; font-weight: 650; background: var(--green-main); color: #fafdf9; cursor: pointer; }
+    .hero-list { margin: 1rem 0 0; padding-left: 1.5rem; font-size: 0.9rem; color: #cddbd0; }
+    .auth-wrapper { display: flex; justify-content: flex-end; }
+    .auth-card { width: 100%; max-width: 380px; background: var(--card-bg); border-radius: 18px; padding: 1.5rem; border: 1px solid var(--border-soft); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+    body.show-auth .auth-card { opacity: 1; transform: translateY(0); }
+    .auth-title { margin: 0 0 0.2rem; font-size: 1.2rem; }
+    .input-row { margin-bottom: 0.9rem; }
+    .input-row input { width: 100%; border-radius: 10px; border: 1px solid var(--border-soft); padding: 0.65rem 0.8rem; font-size: 0.9rem; background: rgba(7, 20, 11, 0.98); color: #f5faf4; outline: none; box-sizing: border-box; }
+    .primary-btn { width: 100%; border-radius: 999px; padding: 0.75rem; border: none; font-size: 0.93rem; font-weight: 600; background: var(--green-main); color: #fdfdf7; cursor: pointer; margin-top: 0.2rem; }
+    .switch-link { margin-top: 0.9rem; text-align: center; font-size: 0.8rem; color: #d6f1d9; cursor: pointer; }
+    #panel-signup { display: none; }
+    
+    /* MODIFIED: Better centering for mobile */
+    @media (max-width: 900px) { 
+      .hero-main { 
+        grid-template-columns: 1fr; 
+        align-items: flex-start; /* Switch back to top alignment on small screens */
+      } 
+      .auth-wrapper { justify-content: flex-start; } 
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero">
+    <video id="garden-video" muted playsinline preload="auto" loop autoplay>
+      <source src="/videos/garden-walkthrough.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-layer">
+      <header class="hero-nav">
+        <div class="hero-nav-left">
+          <div class="hero-brand">
+            <h1>Grow A Garden</h1>
+          </div>
+        </div>
+
+        <div class="hero-nav-right">
+          <button type="button" class="nav-btn" id="nav-login">Log in</button>
+          <button type="button" class="nav-btn primary-nav" id="nav-signup">Get started</button>
+        </div>
+      </header>
+
+      <main class="hero-main">
+        <section class="hero-copy">
+          <h1 class="hero-title">
+            Turn simple notes into a living <span>plant log</span>.
+          </h1>
+          <p class="hero-sub">Garden journal, but smarter.</p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="hero-cta-primary" id="cta-start">
+              Create an account →
+            </button>
+          </div>
+
+          <ul class="hero-list">
+            <li>Look up plants before you buy them.</li>
+            <li>Save a shortlist and attach quick notes.</li>
+          </ul>
+        </section>
+
+        <aside class="auth-wrapper">
+          <div class="auth-card">
+            <h2 class="auth-title">Welcome</h2>
+
+            <div id="panel-login">
+              <form action="/login" method="POST" novalidate>
+                <div class="input-row"><input type="email" name="email" required placeholder="Email"></div>
+                <div class="input-row"><input type="password" name="password" required minlength="8" placeholder="Password"></div>
+                <button class="primary-btn" type="submit">Log in</button>
+              </form>
+              <p class="switch-link" id="go-signup">New here? <span>Create an account</span></p>
+            </div>
+
+            <div id="panel-signup">
+              <form action="/signup" method="POST" novalidate>
+                <div class="input-row"><input type="text" name="name" required placeholder="Full name"></div>
+                <div class="input-row"><input type="email" name="email" required placeholder="Email"></div>
+                <div class="input-row"><input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></div>
+                <button class="primary-btn" type="submit">Create account</button>
+              </form>
+              <p class="switch-link" id="go-login">Already have an account? <span>Sign in</span></p>
+            </div>
+          </div>
+        </aside>
+      </main>
+      
+      <div style="height: 1.5rem;"></div> 
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const video = document.getElementById("garden-video");
+    const panelLogin = document.getElementById("panel-login");
+    const panelSignup = document.getElementById("panel-signup");
+    const elements = { navLogin: 'nav-login', navSignup: 'nav-signup', ctaStart: 'cta-start', goSignup: 'go-signup', goLogin: 'go-login' };
+
+    function showAuth() { body.classList.add("show-auth"); }
+    function showLogin() { panelLogin.style.display = "block"; panelSignup.style.display = "none"; showAuth(); }
+    function showSignup() { panelLogin.style.display = "none"; panelSignup.style.display = "block"; showAuth(); }
+
+    window.addEventListener("load", () => {
+      body.classList.add("loaded");
+      try { video.play(); } catch { }
+      setTimeout(showLogin, 1000); /* Quickened delay for demo */
+    });
+
+    for (const key in elements) {
+      const el = document.getElementById(elements[key]);
+      if (el) {
+        if (key.includes('Login')) el.addEventListener("click", showLogin);
+        else if (key.includes('Signup') || key.includes('Start')) el.addEventListener("click", showSignup);
+      }
+    }
+  </script>
+</body>
+</html>

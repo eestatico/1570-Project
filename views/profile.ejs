@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title: "Your Profile" }) %>
+
+  <style>
+    body { margin: 0; background: radial-gradient(circle at top left, #234e33 0, #070f0a 40%, #050507 100%); color: #f5f7f4; font-family: Inter, system-ui, sans-serif; }
+    .page-shell { max-width: 700px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .header h1 { font-size: 2rem; margin: 0; font-weight: 700; }
+    .back-link { color: #eaf7ec; text-decoration: none; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid rgba(173,218,183,0.3); font-size: 0.9rem; transition: background 0.1s; }
+    .back-link:hover { background: rgba(19,40,26,0.96); }
+    .card { background: #ffffff; border-radius: 20px; padding: 1.7rem; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); color: #1f3524; }
+    .card h2 { margin: 0 0 1.2rem; font-size: 1.5rem; font-weight: 720; }
+    fieldset { border: none; padding: 0; margin-bottom: 1.2rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; color: #4a574a; }
+    input[type="text"], input[type="email"], input[type="password"] { width: 100%; padding: 0.8rem 1rem; border-radius: 10px; border: 1px solid #d3ddcf; font-size: 0.95rem; font-family: inherit; background: #fdfefb; outline: none; box-sizing: border-box; }
+    input:focus { border-color: #2e8a46; box-shadow: 0 0 0 3px rgba(46,138,70,0.18); }
+    .actions { margin-top: 1.5rem; text-align: right; }
+    .primary { padding: 0.8rem 1.6rem; border: none; border-radius: 10px; background-color: #7acd91; color: #0b2314; font-weight: 600; cursor: pointer; font-size: 1rem; transition: background-color 0.1s; }
+    .primary:hover { background-color: #61bb77; }
+  </style>
+
+  <body>
+    <div class="page-shell">
+      <div class="header">
+        <h1>Your Profile</h1>
+        <a href="/home" class="back-link">Back to Home</a>
+      </div>
+
+      <section class="card">
+        <h2>Edit Profile</h2>
+
+        <form action="/users/update" method="POST">
+
+          <fieldset>
+            <label>Full Name</label>
+            <input type="text" name="name" required />
+          </fieldset>
+
+          <fieldset>
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </fieldset>
+
+          <fieldset>
+            <label>New Password (optional)</label>
+            <input type="password" name="password" minlength="8" />
+          </fieldset>
+
+          <div class="actions">
+            <button class="primary">Save Changes</button>
+          </div>
+
+        </form>
+      </section>
+
+    </div>
+  </body>
+</html>

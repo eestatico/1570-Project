@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title: "Garden Ideas" }) %>
+
+  <style>
+    body { margin: 0; background: radial-gradient(circle at top left, #234e33 0, #070f0a 40%, #050507 100%); color: #f5f7f4; font-family: Inter, system-ui, sans-serif; }
+    .page-shell { max-width: 1040px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+    .header { margin-bottom: 2rem; }
+    .header h2 { font-size: 1.8rem; margin: 0 0 0.4rem; font-weight: 700; }
+    .helper { color: #a2b8a6; font-size: 0.9rem; margin: 0 0 1.5rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+    .pill { padding: 0.5rem 1rem; border-radius: 999px; background: rgba(10,24,15,0.96); border: 1px solid rgba(122,179,136,0.6); cursor: pointer; transition: background 0.1s; font-size: 0.86rem; }
+    .pill:hover { background: rgba(19,40,26,0.96); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.3rem; margin-top: 1.4rem; }
+    .plant-card { background: rgba(6,22,13,0.95); border-radius: 12px; padding: 1rem; border: 1px solid rgba(173,218,183,0.3); box-shadow: 0 8px 18px rgba(0,0,0,0.6); }
+    .plant-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 0.7rem; }
+    .plant-card h3 { margin: 0 0 0.1rem; font-size: 1.1rem; font-weight: 650; }
+    .plant-card p { margin: 0 0 0.8rem; font-size: 0.8rem; color: #a2b8a6; }
+    .primary { display: block; width: 100%; padding: 0.5rem; border: none; border-radius: 6px; background-color: #7acd91; color: #0b2314; font-weight: 600; cursor: pointer; transition: background-color 0.1s; }
+    .primary:hover { background-color: #61bb77; }
+    #toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 6px; padding: 16px; position: fixed; z-index: 1; left: 50%; transform: translateX(-50%); bottom: 30px; opacity: 0; transition: opacity 0.5s; }
+    @media (max-width: 600px) { .page-shell { padding: 1rem 0.8rem 2rem; } }
+  </style>
+
+  <body>
+    <%- include("partials/nav") %>
+    <div class="page-shell">
+      <div class="header">
+        <h2>✨ Quick Garden Ideas</h2>
+        <p class="helper">Tap any preset to auto-generate a themed sample using Trefle.</p>
+      </div>
+
+      <div class="pill-row">
+        <div class="pill" onclick="runIdea('herb')">🌿 Herb Garden</div>
+        <div class="pill" onclick="runIdea('veggie')">🍅 Veggie Patch</div>
+        <div class="pill" onclick="runIdea('pollinator')">🐝 Pollinator</div>
+        <div class="pill" onclick="runIdea('shade')">🌳 Shade</div>
+        <div class="pill" onclick="runIdea('ornamental')">🌹 Ornamental</div>
+      </div>
+
+      <div id="ideasResults" class="grid"></div>
+    </div>
+
+    <div id="toast">Saved!</div>
+
+    <script>
+      let lookupData = [];
+      const box = document.getElementById("ideasResults");
+
+      function showToast(m = "Saved") {
+        const t = document.getElementById("toast");
+        t.textContent = m; t.style.opacity = 1; t.style.visibility = "visible";
+        setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.style.visibility = "hidden", 500); }, 1600);
+      }
+
+      function plantCardHTML(p) {
+        return `<div class="plant-card">
+          ${p.image ? `<img src="${p.image}" alt="${p.name}">` : ""}
+          <h3>${p.name || "Unknown"}</h3>
+          <p><em>${p.scientific_name || ""}</em></p>
+          <button class="primary" onclick='savePlant(${JSON.stringify(p)})'>Save</button>
+        </div>`;
+      }
+
+      function render() {
+        box.innerHTML = "";
+        lookupData.forEach(p => box.innerHTML += plantCardHTML(p));
+      }
+
+      function savePlant(p) {
+        fetch("/plants/save", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p)
+        }).then(() => showToast()).catch(() => showToast("Error"));
+      }
+
+      function runIdea(kind) {
+        let q = "";
+        if (kind === "herb") q = "herb";
+        else if (kind === "veggie") q = "tomato";
+        else if (kind === "pollinator") q = "lavender";
+        else if (kind === "shade") q = "fern";
+        else if (kind === "ornamental") q = "rose";
+
+        box.innerHTML = `<p style="color:#c7d9cb;">Loading <b>${kind}</b> ideas…</p>`;
+
+        fetch("/api/trefle/search", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q })
+        }).then(r => r.json()).then(list => {
+          if (!list.length) { box.innerHTML = "<p style='color:#c7d9cb;'>No results</p>"; return; }
+
+          let f = list;
+          if (kind === "herb") f = list.filter(p => p.raw?.edible || p.raw?.vegetable);
+          else if (kind === "veggie") f = list.filter(p => p.raw?.vegetable);
+          else if (kind === "pollinator") f = list.filter(p => (p.raw?.flower?.color || []).length > 0);
+          else if (kind === "shade") f = list.filter(p => (p.raw?.growth?.light || 0) <= 4);
+          else if (kind === "ornamental") f = list.filter(p => p.raw?.specifications?.toxicity === "none");
+
+          if (!f.length) f = list;
+          lookupData = f;
+          box.innerHTML = `<p style="color:#a2b8a6;">Found ${f.length} matches</p>`;
+          render();
+        }).catch(() => box.innerHTML = "<b style='color:#f5c979;'>Error fetching data</b>");
+      }
+    </script>
+  </body>
+</html>
