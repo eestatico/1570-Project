@@ -17,9 +17,7 @@ exports.getProfile = (req, res) => {
   res.render("profile", { title: "Your Profile" });
 };
 
-/* =====================================
-   NEW: Plant Feature Views
-===================================== */
+/*NEW: Plant Feature Views*/
 
 exports.getLookup = (req, res) => {
   if (!req.session.user) return res.redirect("/");

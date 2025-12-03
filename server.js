@@ -112,7 +112,7 @@ app.use((req, res) => {
 
 // final fallback
 app.use((err, req, res, next) => {
-  console.error("🔥 SERVER ERROR:", err);
+  console.error(" SERVER ERROR:", err);
   return res.status(500).send("Internal server error");
 });
 
@@ -121,6 +121,6 @@ app.use((err, req, res, next) => {
 ==================================================================== */
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`\n🌿 Grow-A-Garden running at http://localhost:${PORT}`);
+  console.log(`\n Grow-A-Garden running at http://localhost:${PORT}`);
   console.log("Trefle API Key =", process.env.TREFLE_API_KEY);
 });

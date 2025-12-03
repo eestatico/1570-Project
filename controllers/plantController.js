@@ -5,9 +5,7 @@ const Plant = require("../models/Plant");
 
 const TREFLE_BASE = "https://trefle.io/api/v1";
 
-/**
- * Normalize a Trefle plant into the shape your UI expects
- */
+/*Normalize a Trefle plant into the shape your UI expects*/
 function cleanPlant(p) {
   return {
     id: p.id,
@@ -16,8 +14,6 @@ function cleanPlant(p) {
     family: p.family || "",
     image: p.image_url || null,
 
-    // NOTE: basic /plants/search does NOT include these fields on free plan.
-    // We just expose placeholders for your UI.
     light: p.light || "Unknown",
     water: p.atmospheric_humidity || "Unknown",
     growth: p.growth_rate || "Unknown",
@@ -40,14 +36,14 @@ exports.searchPlantsAPI = async (req, res) => {
 
     const token = process.env.TREFLE_API_KEY;
     if (!token) {
-      console.error("❌ TREFLE_API_KEY is missing from .env");
+      console.error("TREFLE_API_KEY is missing from .env");
       return res.status(500).json({ error: "Trefle API key missing" });
     }
 
     const url = `${TREFLE_BASE}/plants/search?token=${token}&q=${encodeURIComponent(
       q
     )}`;
-    console.log("\n🌱 Trefle search:");
+    console.log("\nTrefle search:");
     console.log("Query:", q);
     console.log("URL:", url);
 
@@ -56,16 +52,16 @@ exports.searchPlantsAPI = async (req, res) => {
     console.log("Raw Trefle payload keys:", Object.keys(data || {}));
 
     if (!data?.data) {
-      console.log("⚠️ Trefle returned no .data array:", data);
+      console.log("Trefle returned no .data array:", data);
       return res.json([]);
     }
 
-    console.log("✅ Trefle results count:", data.data.length);
+    console.log("Trefle results count:", data.data.length);
 
     const cleaned = data.data.map(cleanPlant);
     return res.json(cleaned);
   } catch (err) {
-    console.error("\n===== TREFLE SEARCH ERROR =====");
+    console.error("\nTREFLE SEARCH ERROR");
     console.error("Message:", err.message);
     console.error("Status:", err.response?.status);
     console.error("Body:", err.response?.data);
@@ -74,9 +70,9 @@ exports.searchPlantsAPI = async (req, res) => {
   }
 };
 
-// --------------------------------------------------
+
 // SAVE to Mongo
-// --------------------------------------------------
+
 exports.savePlant = async (req, res) => {
   try {
     const saved = await Plant.create(req.body);
@@ -87,9 +83,9 @@ exports.savePlant = async (req, res) => {
   }
 };
 
-// --------------------------------------------------
+
 // GET saved
-// --------------------------------------------------
+
 exports.getSaved = async (req, res) => {
   try {
     const list = await Plant.find();
@@ -100,9 +96,9 @@ exports.getSaved = async (req, res) => {
   }
 };
 
-// --------------------------------------------------
+
 // DELETE
-// --------------------------------------------------
+
 exports.deletePlant = async (req, res) => {
   try {
     await Plant.findByIdAndDelete(req.params.id);
@@ -113,10 +109,10 @@ exports.deletePlant = async (req, res) => {
   }
 };
 
-// --------------------------------------------------
+
 // REGION — placeholder using hardiness data if present
 // GET /plants/region?lat=..&lon=..
-// --------------------------------------------------
+
 exports.regionPlants = async (req, res) => {
   try {
     const { lat, lon } = req.query;
@@ -124,25 +120,25 @@ exports.regionPlants = async (req, res) => {
 
     const token = process.env.TREFLE_API_KEY;
     if (!token) {
-      console.error("❌ TREFLE_API_KEY is missing from .env");
+      console.error("TREFLE_API_KEY is missing from .env");
       return res.status(500).json([]);
     }
 
-    // Simple page of plants; in a real app you’d use geocoded zone
+    // Simple page of plants
     const url = `${TREFLE_BASE}/plants?token=${token}`;
-    console.log("🌍 Trefle region URL:", url);
+    console.log("Trefle region URL:", url);
 
     const { data } = await axios.get(url);
     if (!data?.data) return res.json([]);
 
     const filtered = data.data
       .map(cleanPlant)
-      // placeholder: show anything with a min zone <= 7
+      // show anything with a min zone <= 7
       .filter((p) => p.zone_min && p.zone_min <= 7);
 
     res.json(filtered);
   } catch (err) {
-    console.error("\n===== REGION ERROR =====");
+    console.error("\n REGION ERROR ");
     console.error("Message:", err.message);
     console.error("Status:", err.response?.status);
     console.error("Body:", err.response?.data);
