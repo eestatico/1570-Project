@@ -1,24 +1,36 @@
 const User = require("../models/User");
-const Plant = require("../models/Plant");
 
-exports.adminHome = async (req, res) => {
-  if (!req.session.user || req.session.user.role !== "admin") {
-    return res.send("Unauthorized");
-  }
+module.exports = {
+  // GET /admin/users
+  async listUsers(req, res) {
+    try {
+      const users = await User.find({}).sort({ createdAt: -1 }).lean();
+      res.render("admin/users", {
+        users,
+        currentUser: req.session.user,
+      });
+    } catch (err) {
+      console.error("Admin listUsers error:", err);
+      res.status(500).send("Internal server error");
+    }
+  },
 
-  res.send(`
-    <h1>Admin Dashboard</h1>
-    <p><a href="/admin/users">Manage Users</a></p>
-    <p><a href="/admin/plants">Manage Plants</a></p>
-  `);
-};
+  // POST /admin/users/:id/delete
+  async deleteUser(req, res) {
+    try {
+      const { id } = req.params;
 
-exports.getUsers = async (req, res) => {
-  const users = await User.find();
-  res.json(users);
-};
+      // prevent an admin from deleting themselves
+      if (String(req.session.user._id) === String(id)) {
+        return res.redirect("/admin/users");
+      }
 
-exports.getPlants = async (req, res) => {
-  const plants = await Plant.find();
-  res.json(plants);
+      await User.findByIdAndDelete(id);
+
+      return res.redirect("/admin/users");
+    } catch (err) {
+      console.error("Admin deleteUser error:", err);
+      res.status(500).send("Internal server error");
+    }
+  },
 };

@@ -1,8 +1,11 @@
-const router = require("express").Router();
-const admin = require("../controllers/adminController");
+const express = require("express");
+const router = express.Router();
+const adminController = require("../controllers/adminController");
 
-router.get("/", admin.adminHome);
-router.get("/users", admin.getUsers);
-router.get("/plants", admin.getPlants);
+// /admin/users (GET)
+router.get("/users", adminController.listUsers);
+
+// /admin/users/:id/delete (POST)
+router.post("/users/:id/delete", adminController.deleteUser);
 
 module.exports = router;

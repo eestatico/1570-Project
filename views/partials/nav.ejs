@@ -1,87 +1,90 @@
 <header class="nav-header">
-    <div class="nav-left">
-      <a href="/home" class="nav-brand">
-        <img src="/images/logo.png" class="logo" alt="logo">
-        Grow A Garden
-      </a>
-    </div>
-  
-    <nav class="nav-links">
-      <a href="/lookup">Lookup</a>
-      <a href="/ideas">Ideas</a>
-      <a href="/saved">Saved</a>
-    </nav>
-  
-    <div class="nav-right">
-      <a href="/admin" class="mini secondary">Admin Panel</a>
-      <a href="/profile" class="mini secondary">Profile</a>
-      <a href="/logout" class="mini primary">Logout</a>
-    </div>
-  </header>
-  
-  <style>
-    /* Base for dark theme consistency */
-    .nav-header {
-      position: relative; /* Changed from absolute for general inclusion */
-      width: 100%;
-      padding: 1.2rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #f7faf5;
-      background: rgba(4, 18, 10, 0.9); /* Subtle dark background */
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    }
-  
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 700;
-      text-decoration: none;
-      color: inherit;
-      font-size: 1rem;
-    }
-  
-    .logo { height: 30px; }
-  
-    .nav-links a {
-      text-decoration: none;
-      color: inherit;
-      margin: 0 0.9rem;
-      font-weight: 500;
-      opacity: 0.85;
-      transition: opacity 0.2s;
-    }
-  
-    .nav-links a:hover { opacity: 1; }
-  
-    .nav-right { display: flex; gap: 0.7rem; }
-  
-    .nav-right a {
-      text-decoration: none;
-      padding: 0.35rem 0.9rem;
-      font-weight: 600;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      transition: background-color 0.15s, border-color 0.15s;
-    }
-  
-    .primary {
-      background: #7acd91; /* Light green primary color */
-      color: #0b2314;
-      border: 1px solid transparent;
-    }
-  
-    .secondary {
-      border: 1px solid #7acd91;
-      color: #7acd91;
-      background: transparent;
-    }
-  
-    @media (max-width: 600px) {
-      .nav-header { flex-wrap: wrap; justify-content: center; gap: 1rem; }
-      .nav-links { order: 3; flex-basis: 100%; text-align: center; }
-      .nav-left, .nav-right { flex-basis: auto; }
-    }
-  </style>
+  <div class="nav-left">
+    <a href="/home" class="nav-brand">
+      <img src="/images/logo.png" class="logo" alt="logo">
+      Grow A Garden
+    </a>
+  </div>
+
+  <nav class="nav-links">
+    <a href="/lookup">Lookup</a>
+    <a href="/ideas">Ideas</a>
+    <a href="/saved">Saved</a>
+  </nav>
+
+  <div class="nav-right">
+    <% if (currentUser && currentUser.role === "admin") { %>
+      <a href="/admin/users" class="mini secondary">Admin Panel</a>
+    <% } %>
+
+    <a href="/profile" class="mini secondary">Profile</a>
+    <a href="/logout" class="mini primary">Logout</a>
+  </div>
+</header>
+
+<style>
+  /* Base for dark theme consistency */
+  .nav-header {
+    position: relative;
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f7faf5;
+    background: rgba(4, 18, 10, 0.9);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+    font-size: 1rem;
+  }
+
+  .logo { height: 30px; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: inherit;
+    margin: 0 0.9rem;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-right { display: flex; gap: 0.7rem; }
+
+  .nav-right a {
+    text-decoration: none;
+    padding: 0.35rem 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .primary {
+    background: #7acd91;
+    color: #0b2314;
+    border: 1px solid transparent;
+  }
+
+  .secondary {
+    border: 1px solid #7acd91;
+    color: #7acd91;
+    background: transparent;
+  }
+
+  @media (max-width: 600px) {
+    .nav-header { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .nav-links { order: 3; flex-basis: 100%; text-align: center; }
+    .nav-left, .nav-right { flex-basis: auto; }
+  }
+</style>
