@@ -2,45 +2,7 @@
 <html lang="en">
   <%- include("partials/head", { title: "Saved Plants" }) %>
 
-  <style>
-    /* Global Styling */
-    body { margin: 0; background: radial-gradient(circle at top left, #234e33 0, #070f0a 40%, #050507 100%); color: #f5f7f4; font-family: Inter, system-ui, sans-serif; }
-    .page-shell { max-width: 1120px; margin: 0 auto; padding: 1.75rem 1.5rem 3.5rem; }
-
-    /* Hero Section */
-    .hero { background: linear-gradient(135deg, #0b2314, #163923); border-radius: 24px; padding: 1.9rem; box-shadow: 0 20px 42px rgba(0, 0, 0, 0.7); margin-bottom: 1.8rem; }
-    .hero-kicker { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: #a2b8a6; margin-bottom: 0.6rem; }
-    .hero-title { font-size: clamp(2.1rem, 4vw, 2.7rem); font-weight: 730; margin: 0 0 0.8rem; }
-    .hero-title span { color: #f5c979; }
-    .hero-sub { font-size: 0.96rem; margin: 0 0 1rem; color: #dde9dd; max-width: 32rem; }
-
-    /* Content and Grid */
-    .saved-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 1.6rem; }
-    .card { background: #ffffff; border-radius: 20px; padding: 1.7rem; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); color: #1f3524; }
-    .card h2 { margin: 0 0 0.3rem; font-size: 1.25rem; font-weight: 720; }
-    .card-subtitle { margin: 0 0 1.2rem; font-size: 0.9rem; color: #6b776a; }
-    .saved-header-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; font-size: 0.86rem; color: #6b776a; }
-    .saved-header-row strong { color: #1c2a1e; }
-    .grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    .plant-card { background: #f6f7f2; border-radius: 16px; padding: 1.1rem; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08); }
-    .plant-card img { width: 100%; border-radius: 14px; margin-bottom: 0.7rem; object-fit: cover; max-height: 180px; }
-    .plant-card h3 { margin: 0; font-size: 1rem; font-weight: 650; }
-    .plant-card p { margin: 0 0 0.4rem; font-size: 0.84rem; color: #5e6b5f; }
-    .note-textarea { width: 100%; min-height: 70px; resize: vertical; padding: 0.6rem; border-radius: 8px; border: 1px solid #d3ddcf; font-size: 0.84rem; font-family: inherit; background: #fdfefb; margin-top: 0.5rem; }
-    .note-textarea:focus { border-color: #2e8a46; box-shadow: 0 0 0 3px rgba(46, 138, 70, 0.12); }
-
-    /* Buttons and Tags */
-    .pill-tag { font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: #e3ede4; color: #304232; white-space: nowrap; }
-    .secondary { background: #ecf1ec; border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.8rem; font-weight: 600; border: none; color: #364436; cursor: pointer; }
-    .secondary:hover { background: #e8eee7; }
-    .wiki-link { font-size: 0.78rem; color: #23422a; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem; }
-    .plant-card-footer { margin-top: 0.65rem; display: flex; justify-content: space-between; align-items: center; }
-
-    /* Toast */
-    #toast { position: fixed; left: 50%; bottom: 1.8rem; transform: translateX(-50%); background: rgba(4, 18, 10, 0.95); color: #e9f7eb; padding: 0.6rem 1.2rem; border-radius: 999px; font-size: 0.84rem; opacity: 0; transition: opacity 0.2s; z-index: 40; visibility: hidden; }
-
-    @media (max-width: 900px) { .saved-grid { grid-template-columns: minmax(0, 1fr); } }
-  </style>
+  <link rel="stylesheet" href="/css/saved.css">
 
   <body>
     <%- include("partials/nav") %>
@@ -74,10 +36,10 @@
             Think of this as a lightweight garden notebook tied directly to the plants you’ve already researched.
           </p>
 
-          <ul style="margin:0;padding-left:1.1rem;font-size:.88rem;color:#4a574a;display:flex;flex-direction:column;gap:.4rem;">
-            <li>Use the **note area** to capture where/when you’ll plant it.</li>
-            <li>Click the **Wiki search** link for growing tips.</li>
-            <li>**Remove** plants that no longer make sense.</li>
+          <ul class="instructions-list">
+            <li>Use the <strong>note area</strong> to capture where/when you’ll plant it.</li>
+            <li>Click the <strong>Wiki search</strong> link for growing tips.</li>
+            <li><strong>Remove</strong> plants that no longer make sense.</li>
           </ul>
 
           <p class="card-subtitle" style="margin-top: 1.2rem;">Notes are stored locally in your browser.</p>
@@ -91,22 +53,42 @@
       function showToast(message) {
         const t = document.getElementById("toast");
         t.textContent = message || "Updated";
-        t.style.opacity = 1; t.style.visibility = "visible";
-        setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.style.visibility = "hidden", 500); }, 1600);
+        t.style.opacity = 1; 
+        t.style.visibility = "visible";
+        setTimeout(() => {
+          t.style.opacity = 0;
+          setTimeout(() => t.style.visibility = "hidden", 500);
+        }, 1600);
       }
 
-      function noteKeyForPlant(plant) { return "plantNote_" + (plant._id || plant.scientific_name || plant.name || "unknown"); }
-      function loadNoteForPlant(plant) { return localStorage.getItem(noteKeyForPlant(plant)) || ""; }
-      function saveNoteForPlant(plantIdKey, value) { localStorage.setItem(plantIdKey, value || ""); showToast("Note saved"); }
-      function wikiUrlForPlant(plant) { const term = plant.scientific_name || plant.name; return term ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(term) : null; }
+      function noteKeyForPlant(plant) {
+        return "plantNote_" + (plant._id || plant.scientific_name || plant.name || "unknown");
+      }
+
+      function loadNoteForPlant(plant) {
+        return localStorage.getItem(noteKeyForPlant(plant)) || "";
+      }
+
+      function saveNoteForPlant(key, value) {
+        localStorage.setItem(key, value || "");
+        showToast("Note saved");
+      }
+
+      function wikiUrlForPlant(plant) {
+        const term = plant.scientific_name || plant.name;
+        return term ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(term) : null;
+      }
 
       function plantCardHTML(p) {
         const key = noteKeyForPlant(p);
         const note = loadNoteForPlant(p).replace(/</g, "&lt;").replace(/>/g, "&gt;");
         const wikiUrl = wikiUrlForPlant(p);
-        const metaLine = [p.scientific_name, p.family ? "Family: " + p.family : null].filter(Boolean).join(" · ");
+        const metaLine = [p.scientific_name, p.family ? "Family: " + p.family : null]
+          .filter(Boolean)
+          .join(" · ");
 
-        return `<div class="plant-card">
+        return `
+          <div class="plant-card">
             ${p.image ? `<img src="${p.image}" alt="${p.name || "Plant"}">` : ""}
             <h3>${p.name || "Unnamed plant"}</h3>
             ${metaLine ? `<p>${metaLine}</p>` : ""}
@@ -117,7 +99,8 @@
                 <button class="secondary" type="button" onclick="removePlant('${p._id}')">Remove</button>
               </div>
             </div>
-            <div style="font-size:.78rem;color:#6b776a;margin-top:.75rem;">Notes (local save)</div>
+
+            <div class="notes-label">Notes (local save)</div>
             <textarea class="note-textarea" data-note-key="${key}" onblur="handleNoteBlur(this)">${note}</textarea>
           </div>`;
       }
@@ -125,24 +108,42 @@
       function renderSaved(list) {
         const box = document.getElementById("savedContainer");
         const label = document.getElementById("savedCountLabel");
+
         label.textContent = list.length === 1 ? "1 plant" : list.length + " plants";
-        if (!list.length) { box.innerHTML = `<p class="helper" style="color:#6b776a;">No saved plants yet. Add some from Lookup.</p>`; return; }
+
+        if (!list.length) {
+          box.innerHTML = `<p class="helper">No saved plants yet. Add some from Lookup.</p>`;
+          return;
+        }
+
         box.innerHTML = list.map(plantCardHTML).join("");
       }
 
       function loadSaved() {
-        fetch("/plants/saved").then(r => r.json()).then(list => renderSaved(Array.isArray(list) ? list : []))
-          .catch(() => { document.getElementById("savedCountLabel").textContent = "Error"; document.getElementById("savedContainer").innerHTML = "<p style='color:#dc3545;'>Could not load saved plants.</p>"; });
+        fetch("/plants/saved")
+          .then(r => r.json())
+          .then(list => renderSaved(Array.isArray(list) ? list : []))
+          .catch(() => {
+            document.getElementById("savedCountLabel").textContent = "Error";
+            document.getElementById("savedContainer").innerHTML =
+              "<p class='error'>Could not load saved plants.</p>";
+          });
       }
 
       function removePlant(id) {
         if (!id) return;
-        fetch("/plants/" + id, { method: "DELETE" }).then(r => {
-          if (!r.ok) throw new Error(); showToast("Removed from saved"); loadSaved();
-        }).catch(() => showToast("Error removing plant"));
+        fetch("/plants/" + id, { method: "DELETE" })
+          .then(r => {
+            if (!r.ok) throw new Error();
+            showToast("Removed from saved");
+            loadSaved();
+          })
+          .catch(() => showToast("Error removing plant"));
       }
 
-      function handleNoteBlur(textarea) { saveNoteForPlant(textarea.getAttribute("data-note-key"), textarea.value); }
+      function handleNoteBlur(textarea) {
+        saveNoteForPlant(textarea.getAttribute("data-note-key"), textarea.value);
+      }
 
       loadSaved();
     </script>

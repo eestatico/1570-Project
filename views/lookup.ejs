@@ -1,50 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
   <%- include("partials/head", { title: "Plant Lookup" }) %>
-
-  <style>
-    /* Global Styling from the target example */
-    body { margin: 0; background: radial-gradient(circle at top left, #234e33 0, #070f0a 40%, #050507 100%); color: #f5f7f4; font-family: Inter, system-ui, sans-serif; }
-    .page-shell { max-width: 1040px; margin: 0 auto; padding: 1.6rem 1.4rem 3rem; }
-
-    /* Lookup Hero Section */
-    .hero { background: linear-gradient(135deg, #0b2314, #163923); border-radius: 22px; padding: 1.7rem; box-shadow: 0 18px 40px rgba(0,0,0,0.6); margin-bottom: 1.6rem; }
-    .hero-kicker { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a2b8a6; margin-bottom: 0.5rem; }
-    .hero-title { font-size: clamp(2.1rem, 4vw, 2.7rem); font-weight: 730; margin: 0 0 0.7rem; }
-    .hero-title span { color: #f5c979; }
-    .hero-sub { font-size: 0.95rem; margin: 0 0 1rem; color: #dde9dd; }
-
-    /* Content and Search */
-    .content-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 1.4rem; }
-    .card { background: #ffffff; border-radius: 18px; padding: 1.4rem; box-shadow: 0 12px 26px rgba(0,0,0,0.25); color: #1f3524; }
-    .card h2 { margin: 0 0 0.3rem; font-size: 1.2rem; font-weight: 720; }
-    .card-sub { margin: 0 0 1rem; font-size: 0.9rem; color: #6b776a; }
-    .search-row { display: flex; gap: 0.7rem; margin-bottom: 0.4rem; }
-    .search-row input { flex: 1; padding: 0.8rem 0.9rem; border-radius: 10px; border: 1px solid #d3ddcf; font-size: 0.95rem; background: #fdfefb; outline: none; }
-    .primary { padding: 0.5rem 1rem; border: none; border-radius: 10px; background-color: #7acd91; color: #0b2314; font-weight: 600; cursor: pointer; transition: background-color 0.1s; }
-    .primary:hover { background-color: #61bb77; }
-    .hint { font-size: 0.82rem; color: #7a867a; margin: 0.1rem 0 0.3rem; }
-    #suggestionBox { font-size: 0.84rem; color: #4b5a4c; min-height: 1rem; margin-bottom: 1rem;}
-
-    /* Results */
-    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1rem; margin-top: 1rem; }
-    .plant-card { background: #f6f7f2; border-radius: 14px; padding: 1rem; box-shadow: 0 7px 16px rgba(0,0,0,0.08); }
-    .plant-card img { width: 100%; border-radius: 10px; margin-bottom: 0.6rem; max-height: 140px; object-fit: cover; }
-    .plant-card h3 { margin: 0 0 0.15rem; font-size: 1rem; font-weight: 650; }
-    .plant-card p { margin: 0 0 0.7rem; font-size: 0.84rem; color: #5e6b5f; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; }
-    .pill-tag { font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: #e3ede4; color: #304232; }
-
-    /* Toast */
-    #toast { position: fixed; left: 50%; bottom: 1.6rem; transform: translateX(-50%); background: rgba(4,18,10,0.95); color: #e9f7eb; padding: 0.55rem 1.1rem; border-radius: 999px; font-size: 0.82rem; opacity: 0; transition: opacity 0.2s; z-index: 20; visibility: hidden; }
-
-    @media (max-width: 880px) {
-      .content-grid { grid-template-columns: minmax(0,1fr); }
-    }
-  </style>
+  <link rel="stylesheet" href="/css/lookup.css" />
 
   <body>
     <%- include("partials/nav") %>
+
     <div class="page-shell">
 
       <section class="hero">
@@ -65,11 +26,15 @@
           <p class="card-sub">Powered by the Trefle API. Start broad, then refine.</p>
 
           <div class="search-row">
-            <input id="lookupInput" type="text"
-                   placeholder="Search plants… (basil, fern, rose)"
-                   oninput="liveSuggest()">
+            <input
+              id="lookupInput"
+              type="text"
+              placeholder="Search plants… (basil, fern, rose)"
+              oninput="liveSuggest()"
+            />
             <button id="lookupBtn" class="primary" type="button" onclick="searchPlant()">Search</button>
           </div>
+
           <p class="hint">Tip: one or two words is usually enough.</p>
 
           <div id="suggestionBox"></div>
@@ -78,11 +43,14 @@
 
         <aside class="card">
           <h2>How to use Lookup</h2>
-          <p class="card-sub">This is a low-pressure research space. You’re just seeing what’s out there.</p>
-          <ul style="margin:0;padding-left:1.1rem;font-size:.88rem;color:#4a574a;display:flex;flex-direction:column;gap:.4rem;">
+          <p class="card-sub">
+            This is a low-pressure research space. You’re just seeing what’s out there.
+          </p>
+
+          <ul class="howto-list">
             <li>Search a plant you’re curious about.</li>
             <li>Check the name and photo to confirm.</li>
-            <li>Hit **Save** to send good candidates to your Saved list.</li>
+            <li>Hit <strong>Save</strong> to send good candidates to your Saved list.</li>
           </ul>
         </aside>
       </section>
@@ -99,59 +67,135 @@
 
       function showToast(msg) {
         toast.textContent = msg || "Saved";
-        toast.style.opacity = 1; toast.style.visibility = "visible";
-        setTimeout(() => { toast.style.opacity = 0; setTimeout(() => toast.style.visibility = "hidden", 500); }, 1600);
+        toast.style.opacity = 1;
+        toast.style.visibility = "visible";
+        setTimeout(() => {
+          toast.style.opacity = 0;
+          setTimeout(() => (toast.style.visibility = "hidden"), 500);
+        }, 1600);
       }
 
       function renderLookup() {
-        if (!lookupData.length) { box.innerHTML = '<p class="hint">No results. Try a new search.</p>'; return; }
-        const header = `<div class="results-header" style="display:flex;justify-content:space-between;font-size:.84rem;color:#6b776a;margin:.5rem 0 .3rem;"><span><strong>${lookupData.length}</strong> result${lookupData.length === 1 ? "" : "s"}</span><span>Save the ones you like.</span></div>`;
-        const cards = lookupData.map((p, i) => {
-          const img = p.image ? `<img src="${p.image}" alt="${p.name || "Plant"}">` : "";
-          const sci = p.scientific_name || "";
-          return `<div class="plant-card">${img}<h3>${p.name || "Unknown"}</h3><p>${sci ? `<em>${sci}</em>` : ""}</p><div class="card-footer"><span class="pill-tag">Trefle result</span><button class="primary" type="button" onclick="savePlant(${i})">Save</button></div></div>`;
-        }).join("");
+        if (!lookupData.length) {
+          box.innerHTML = '<p class="hint">No results. Try a new search.</p>';
+          return;
+        }
+
+        const header = `
+          <div class="results-header">
+            <span><strong>${lookupData.length}</strong> result${lookupData.length === 1 ? "" : "s"}</span>
+            <span>Save the ones you like.</span>
+          </div>`;
+
+        const cards = lookupData
+          .map((p, i) => {
+            const img = p.image
+              ? `<img src="${p.image}" alt="${p.name || "Plant"}">`
+              : "";
+            const sci = p.scientific_name || "";
+
+            return `
+              <div class="plant-card">
+                ${img}
+                <h3>${p.name || "Unknown"}</h3>
+                <p>${sci ? `<em>${sci}</em>` : ""}</p>
+                <div class="card-footer">
+                  <span class="pill-tag">Trefle result</span>
+                  <button class="primary" type="button" onclick="savePlant(${i})">Save</button>
+                </div>
+              </div>`;
+          })
+          .join("");
+
         box.innerHTML = header + `<div class="results-grid">${cards}</div>`;
       }
 
       function savePlant(index) {
         const p = lookupData[index];
         if (!p) return;
+
         fetch("/plants/save", {
-          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p)
-        }).then(r => r.ok ? showToast("Plant saved") : showToast("Save error"));
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(p),
+        }).then((r) =>
+          r.ok ? showToast("Plant saved") : showToast("Save error")
+        );
       }
 
       function liveSuggest() {
         const q = input.value.trim();
         const sBox = document.getElementById("suggestionBox");
-        if (!q) { sBox.textContent = ""; return; }
+
+        if (!q) {
+          sBox.textContent = "";
+          return;
+        }
+
         sBox.innerHTML = "<em>Checking…</em>";
-        fetch("/api/trefle/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) })
-        .then(r => r.json()).then(list => {
-          if (!Array.isArray(list) || !list.length) { sBox.textContent = "No quick suggestions."; return; }
-          sBox.innerHTML = `Top match: <strong>${list[0].name}</strong>`;
-        }).catch(() => sBox.textContent = "Couldn’t fetch suggestions.");
+
+        fetch("/api/trefle/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ q }),
+        })
+          .then((r) => r.json())
+          .then((list) => {
+            if (!Array.isArray(list) || !list.length) {
+              sBox.textContent = "No quick suggestions.";
+              return;
+            }
+            sBox.innerHTML = `Top match: <strong>${list[0].name}</strong>`;
+          })
+          .catch(() => (sBox.textContent = "Couldn’t fetch suggestions."));
       }
 
       function searchPlant() {
         const q = input.value.trim();
-        if (!q) { box.innerHTML = '<p class="hint">Enter a plant name to start.</p>'; return; }
-        btn.disabled = true; const oldLabel = btn.textContent; btn.textContent = "Searching…";
-        box.innerHTML = `<p style="color:#6b776a;">Searching <strong>${q}</strong>…</p>`;
 
-        fetch("/api/trefle/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) })
-        .then(r => r.json()).then(list => {
-          btn.disabled = false; btn.textContent = oldLabel;
-          if (!Array.isArray(list) || !list.length) { lookupData = []; box.innerHTML = `<p style="color:#6b776a;">No plants found for “${q}”.</p>`; return; }
-          lookupData = list; renderLookup();
-        }).catch(() => {
-          btn.disabled = false; btn.textContent = oldLabel; box.innerHTML = "<b style='color:#dc3545;'>Search failed. Try again.</b>";
-        });
+        if (!q) {
+          box.innerHTML = '<p class="hint">Enter a plant name to start.</p>';
+          return;
+        }
+
+        btn.disabled = true;
+        const oldLabel = btn.textContent;
+        btn.textContent = "Searching…";
+
+        box.innerHTML = `<p class="searching-text">Searching <strong>${q}</strong>…</p>`;
+
+        fetch("/api/trefle/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ q }),
+        })
+          .then((r) => r.json())
+          .then((list) => {
+            btn.disabled = false;
+            btn.textContent = oldLabel;
+
+            if (!Array.isArray(list) || !list.length) {
+              lookupData = [];
+              box.innerHTML = `<p class="searching-text">No plants found for “${q}”.</p>`;
+              return;
+            }
+
+            lookupData = list;
+            renderLookup();
+          })
+          .catch(() => {
+            btn.disabled = false;
+            btn.textContent = oldLabel;
+            box.innerHTML =
+              "<b class='error-text'>Search failed. Try again.</b>";
+          });
       }
 
-      document.addEventListener("keydown", e => {
-        if (e.key === "Enter" && document.activeElement.id === "lookupInput") { e.preventDefault(); searchPlant(); }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && document.activeElement.id === "lookupInput") {
+          e.preventDefault();
+          searchPlant();
+        }
       });
     </script>
   </body>
