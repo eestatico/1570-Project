@@ -187,16 +187,6 @@ body {
   background: #e8eee7;
 }
 
-.wiki-link {
-  font-size: 0.78rem;
-  color: #23422a;
-  text-decoration: none;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
 /* Toast */
 #toast {
   position: fixed;

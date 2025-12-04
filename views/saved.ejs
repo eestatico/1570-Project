@@ -15,7 +15,7 @@
             Keep a shortlist of plants that actually made the <span>cut</span>.
           </h1>
           <p class="hero-sub">
-            This is your working list. Add notes about where you’ll plant them, or jump to Wikipedia for a deep dive.
+            This is your working list. Add notes about where you’ll plant them.
           </p>
         </div>
       </section>
@@ -31,15 +31,14 @@
         </div>
 
         <aside class="card">
-          <h2>How to use this list</h2>
+          <h2><u>How to use this list</u></h2>
           <p class="card-subtitle">
             Think of this as a lightweight garden notebook tied directly to the plants you’ve already researched.
           </p>
 
           <ul class="instructions-list">
-            <li>Use the <strong>note area</strong> to capture where/when you’ll plant it.</li>
-            <li>Click the <strong>Wiki search</strong> link for growing tips.</li>
-            <li><strong>Remove</strong> plants that no longer make sense.</li>
+            <li>Use the note area to capture where/when you’ll plant it.</li>
+            <li>Remove plants that no longer make sense.</li>
           </ul>
 
           <p class="card-subtitle" style="margin-top: 1.2rem;">Notes are stored locally in your browser.</p>
@@ -74,15 +73,9 @@
         showToast("Note saved");
       }
 
-      function wikiUrlForPlant(plant) {
-        const term = plant.scientific_name || plant.name;
-        return term ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(term) : null;
-      }
-
       function plantCardHTML(p) {
         const key = noteKeyForPlant(p);
         const note = loadNoteForPlant(p).replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        const wikiUrl = wikiUrlForPlant(p);
         const metaLine = [p.scientific_name, p.family ? "Family: " + p.family : null]
           .filter(Boolean)
           .join(" · ");
@@ -94,13 +87,10 @@
             ${metaLine ? `<p>${metaLine}</p>` : ""}
             <div class="plant-card-footer">
               <span class="pill-tag">Saved</span>
-              <div style="display:flex;align-items:center;gap:.7rem;">
-                ${wikiUrl ? `<a class="wiki-link" href="${wikiUrl}" target="_blank">Wiki search</a>` : ""}
-                <button class="secondary" type="button" onclick="removePlant('${p._id}')">Remove</button>
-              </div>
+              <button class="secondary" type="button" onclick="removePlant('${p._id}')">Remove</button>
             </div>
 
-            <div class="notes-label">Notes (local save)</div>
+            <div class="notes-label">Notes</div>
             <textarea class="note-textarea" data-note-key="${key}" onblur="handleNoteBlur(this)">${note}</textarea>
           </div>`;
       }
