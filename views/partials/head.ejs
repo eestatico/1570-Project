@@ -1,103 +1,15 @@
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-    <title><%= title || "Grow A Garden" %></title>
-  
-    <!-- Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  
-    <!-- Master Styles -->
-    <link rel="stylesheet" href="/css/styles.css">
-  
-    <style>
-      body {
-        background: var(--brand-dark);
-        color: var(--brand-dark);
-      }
-  
-      .hero {
-        text-align:center;
-        padding: 6rem 1rem 4rem;
-        color:#fff;
-      }
-  
-      .hero h1 {
-        font-size: 3.2rem;
-        font-weight:700;
-        color:#fff;
-        margin-bottom: 0.6rem;
-      }
-  
-      .hero p {
-        font-size:1.1rem;
-        max-width: 600px;
-        margin:auto;
-        opacity:0.95;
-        margin-bottom:1.8rem;
-        color:#f2f8f1;
-      }
-  
-      .hero-actions {
-        display:flex;
-        justify-content:center;
-        gap:1rem;
-        flex-wrap:wrap;
-      }
-  
-      .hero-actions .large {
-        padding:0.8rem 1.8rem;
-        font-size:1rem;
-      }
-  
-      .feature-grid {
-        display:grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap:1.6rem;
-        margin:3rem 0 5rem;
-      }
-  
-      .feature-card {
-        background: var(--panel-bg);
-        border-radius: 20px;
-        padding:2rem;
-        box-shadow:0 8px 24px rgba(0,0,0,0.18);
-        text-align:left;
-        cursor:pointer;
-        border:1px solid rgba(255,255,255,0.06);
-        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-      }
-  
-      .feature-card:hover {
-        transform: translateY(-5px);
-        box-shadow:0 14px 34px rgba(0,0,0,0.28);
-        background:#fff;
-      }
-  
-      .feature-card .icon {
-        font-size:2rem;
-        margin-bottom:1.2rem;
-      }
-  
-      .feature-card h3 {
-        margin:0 0 0.4rem;
-        font-size:1.2rem;
-        font-weight:700;
-        color:var(--brand-dark);
-      }
-  
-      .feature-card p {
-        margin:0 0 1.2rem;
-        font-size:0.9rem;
-        color:var(--muted);
-      }
-  
-      .feature-card .sub-link {
-        font-weight:600;
-        font-size:0.86rem;
-        color:var(--brand-dark);
-        text-decoration: underline;
-      }
-    </style>
-  </head>
-  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title><%= title || "Grow A Garden" %></title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Master Styles -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Head-specific Styles -->
+  <link rel="stylesheet" href="/css/head.css">
+</head>
