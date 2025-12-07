@@ -1,17 +1,17 @@
 // controllers/homeController.js
 
-// Root --- Always show index (login) page
+// Always show index (login) page
 exports.getIndex = (req, res) => {
   res.render("index", { title: "Grow A Garden — Login" });
 };
 
-// Home page --- requires login
+// Home page - requires login
 exports.getHome = (req, res) => {
   if (!req.session.user) return res.redirect("/");
   res.render("home", { title: "Grow A Garden — Home" });
 };
 
-// Profile page --- requires login
+// Profile page - requires login
 exports.getProfile = (req, res) => {
   if (!req.session.user) return res.redirect("/");
   res.render("profile", { title: "Your Profile" });

@@ -30,7 +30,7 @@ exports.signup = async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
-      role: user.role, // IMPORTANT for admin access
+      role: user.role, // needed for admin access
     };
 
     res.redirect("/home");
@@ -72,6 +72,6 @@ exports.login = async (req, res) => {
 };
 
 exports.logout = (req, res) => {
-  // Clear session fully
+  // Clear session
   req.session.destroy(() => res.redirect("/"));
 };

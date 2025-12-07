@@ -5,7 +5,7 @@ const Plant = require("../models/Plant");
 
 const TREFLE_BASE = "https://trefle.io/api/v1";
 
-/*Normalize a Trefle plant into the shape your UI expects*/
+/*Normalize Trefle plant*/
 function cleanPlant(p) {
   return {
     id: p.id,
@@ -25,10 +25,9 @@ function cleanPlant(p) {
   };
 }
 
-// --------------------------------------------------
+
 // SEARCH — Trefle
-// POST /api/trefle/search   { q: "rose" }
-// --------------------------------------------------
+// POST /api/trefle/search 
 exports.searchPlantsAPI = async (req, res) => {
   try {
     const { q } = req.body;
@@ -111,7 +110,7 @@ exports.deletePlant = async (req, res) => {
 
 
 // REGION — placeholder using hardiness data if present
-// GET /plants/region?lat=..&lon=..
+// GET /plants/region?lat= & lon=
 
 exports.regionPlants = async (req, res) => {
   try {
