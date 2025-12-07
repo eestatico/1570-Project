@@ -1,0 +1,23 @@
+/* Footer styles */
+
+.footer {
+  padding: 2.8rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 4rem;
+  color: #fff;
+  text-align: center;
+}
+
+.footer .f-links a {
+  margin: 0 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  text-decoration: none;
+  font-weight: 500;
+  color: #e6f4e8;
+  transition: opacity 0.18s ease;
+}
+
+.footer .f-links a:hover {
+  opacity: 1;
+}
