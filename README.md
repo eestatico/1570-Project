@@ -1,4 +1,4 @@
-# 1570-Project
+# 1570-Project (Grow A Garden)
 1. Carlton Gbur - CMG179
 2. Ethan Estatico - EJE29
 3. Philippe Van de Putte - PHV5
